@@ -1,8 +1,8 @@
 -- two demo accounts, four forms, and their responses
 
 insert into users (id, name, email, passwordHash) values
-  ('6513270e-269e-4d37-b2a7-4de452e6b438', 'Maya Chen', 'maya@fieldloft.dev', crypt('fieldloft', gen_salt('bf', 10))),
-  ('d23f0824-128b-4f33-8c5c-7fd0a6a3a450', 'Theo Okafor', 'theo@fieldloft.dev', crypt('fieldloft', gen_salt('bf', 10)));
+  ('6513270e-269e-4d37-b2a7-4de452e6b438', 'Maya Chen', 'maya@example.com', crypt('demo', gen_salt('bf', 10))),
+  ('d23f0824-128b-4f33-8c5c-7fd0a6a3a450', 'Theo Okafor', 'theo@example.com', crypt('demo', gen_salt('bf', 10)));
 
 insert into forms (id, ownerId, slug, title, description, published, themeColor, thankYouMessage, notifyOwner)
      values ('9531985d-5d9d-49f8-9818-e811892f902b', '6513270e-269e-4d37-b2a7-4de452e6b438', 'autumn-meetup', 'Autumn Design Meetup: Registration', 'Two days of talks, workshops and a riverside social, October 16 to 17 in Lisbon. Save your spot below.', true, '#0f766e', 'You''re on the list! We''ll email your ticket a week before the meetup.', true);
@@ -66,10 +66,10 @@ insert into responses (id, formId, answers, createdAt) values
   ('40449aa0-ca30-4218-a2f2-a21bc6bf4fa2', '9531985d-5d9d-49f8-9818-e811892f902b', '{"36f675cc81e74ef5a8e25d940ed90475": "Jonah Haddad", "6b0d549b6f03475a9600a35a099950d8": "jonah.haddad@outlook.com", "8d116ece173847d9bd9c172411e20b8f": "Kinetic", "90c192cfd3ac44af8f21ddb66cad4a26": "Student", "a170b33839264059b28c105d1fb17c23": ["Opening keynote", "Portfolio reviews"], "0fd630f1f29d4da9953f48f1a09f76b5": "None", "0cb1e29c658c4a1495e60af593bd04cf": "2026-10-16"}'::jsonb, now() - interval '20573 seconds');
 
 insert into forms (id, ownerId, slug, title, description, published, themeColor, thankYouMessage, notifyOwner)
-     values ('6b4cb242-4a23-4596-a217-beaddbc496cb', '6513270e-269e-4d37-b2a7-4de452e6b438', 'loftwork-feedback', 'How are we doing? Loftwork customer survey', 'Five minutes, six questions. Every answer is read by the product team.', true, '#c2410c', 'Your feedback goes straight to the product team, and we read every answer.', true);
+     values ('6b4cb242-4a23-4596-a217-beaddbc496cb', '6513270e-269e-4d37-b2a7-4de452e6b438', 'kestrel-feedback', 'How are we doing? Kestrel Design customer survey', 'Five minutes, six questions. Every answer is read by the product team.', true, '#c2410c', 'Your feedback goes straight to the product team, and we read every answer.', true);
 
 insert into fields (id, formId, position, kind, label, helpText, required, options) values
-  ('92276658-1e27-41c0-8a6a-63ec24ede6a4', '6b4cb242-4a23-4596-a217-beaddbc496cb', 1, 'rating', 'Overall, how would you rate Loftwork?', '', true, '{}'),
+  ('92276658-1e27-41c0-8a6a-63ec24ede6a4', '6b4cb242-4a23-4596-a217-beaddbc496cb', 1, 'rating', 'Overall, how would you rate Kestrel Design?', '', true, '{}'),
   ('ae97ba94-d0ed-482f-8f6d-05584ef8aa38', '6b4cb242-4a23-4596-a217-beaddbc496cb', 2, 'rating', 'How easy was it to get set up?', '', true, '{}'),
   ('923a7369-94e3-4f91-9a61-dbe22e44158b', '6b4cb242-4a23-4596-a217-beaddbc496cb', 3, 'multiple', 'Which features do you use most?', '', false, array['Dashboards', 'Reports', 'Integrations', 'Mobile app', 'API']::text[]),
   ('18f135d2-5f55-4203-b018-50c5a38fd547', '6b4cb242-4a23-4596-a217-beaddbc496cb', 4, 'long', 'What is one thing we should improve?', '', false, '{}'),
@@ -176,92 +176,92 @@ insert into responses (id, formId, answers, createdAt) values
 insert into responseFiles (id, responseId, fieldId, name, contentType, size, data) values
   ('b8808c83-fde1-4576-bc31-6362f73c9a82', 'e71aeba5-0f2c-4346-9a1d-6349f0f058c5', '57ee05cd-e009-42c7-bebf-f20686734721', 'aisha-müller-resume.pdf', 'application/pdf', 95, convert_to('%PDF-1.4
 % Resume of Aisha Müller
-% Placeholder document seeded for the fieldloft demo.
+% Placeholder document seeded for the demo.
 %%EOF
 ', 'UTF8')),
   ('5153a4e3-2511-4412-99de-db490e46ccb3', 'c2059717-70f7-4c6f-976a-45a296fc31a0', '57ee05cd-e009-42c7-bebf-f20686734721', 'ruth-patel-resume.pdf', 'application/pdf', 92, convert_to('%PDF-1.4
 % Resume of Ruth Patel
-% Placeholder document seeded for the fieldloft demo.
+% Placeholder document seeded for the demo.
 %%EOF
 ', 'UTF8')),
   ('7b375698-5ffe-455e-9fc7-df7363da3177', 'ad79fddc-ea0f-4718-a4a5-6eddcebbdcb7', '57ee05cd-e009-42c7-bebf-f20686734721', 'sofia-moreau-resume.pdf', 'application/pdf', 94, convert_to('%PDF-1.4
 % Resume of Sofia Moreau
-% Placeholder document seeded for the fieldloft demo.
+% Placeholder document seeded for the demo.
 %%EOF
 ', 'UTF8')),
   ('13e9d0bc-3876-4dc7-9534-c087ed7c5da0', '18d42af1-f53c-47bf-b27e-a8e2c73fa908', '57ee05cd-e009-42c7-bebf-f20686734721', 'ava-brown-resume.pdf', 'application/pdf', 91, convert_to('%PDF-1.4
 % Resume of Ava Brown
-% Placeholder document seeded for the fieldloft demo.
+% Placeholder document seeded for the demo.
 %%EOF
 ', 'UTF8')),
   ('7a3ff311-3bdf-4e68-92b4-1d4f5293a807', '0e859f16-bc6e-4d5f-b8be-1ce354fc94a4', '57ee05cd-e009-42c7-bebf-f20686734721', 'tomas-patel-resume.pdf', 'application/pdf', 93, convert_to('%PDF-1.4
 % Resume of Tomas Patel
-% Placeholder document seeded for the fieldloft demo.
+% Placeholder document seeded for the demo.
 %%EOF
 ', 'UTF8')),
   ('44329463-263e-4db3-9ee7-b644706067ab', 'd6ed9fdf-922c-4c73-8567-46fe0681edaf', '57ee05cd-e009-42c7-bebf-f20686734721', 'hana-dubois-resume.pdf', 'application/pdf', 93, convert_to('%PDF-1.4
 % Resume of Hana Dubois
-% Placeholder document seeded for the fieldloft demo.
+% Placeholder document seeded for the demo.
 %%EOF
 ', 'UTF8')),
   ('e7360861-74c8-447b-916c-d45d1bf702d8', 'ab14660f-c9a0-4431-a521-2f05a18943f6', '57ee05cd-e009-42c7-bebf-f20686734721', 'felix-jensen-resume.pdf', 'application/pdf', 94, convert_to('%PDF-1.4
 % Resume of Felix Jensen
-% Placeholder document seeded for the fieldloft demo.
+% Placeholder document seeded for the demo.
 %%EOF
 ', 'UTF8')),
   ('f87fcf8e-339d-4cf8-813d-e7cf41febb34', '63e08fb2-18fa-429e-bcf7-4354ecd2073d', '57ee05cd-e009-42c7-bebf-f20686734721', 'amara-park-resume.pdf', 'application/pdf', 92, convert_to('%PDF-1.4
 % Resume of Amara Park
-% Placeholder document seeded for the fieldloft demo.
+% Placeholder document seeded for the demo.
 %%EOF
 ', 'UTF8')),
   ('041a7212-a3ca-4d60-ba87-92bf24f432ad', 'd50dfdea-ca20-4d96-807e-07127168fcfb', '57ee05cd-e009-42c7-bebf-f20686734721', 'felix-ali-resume.pdf', 'application/pdf', 91, convert_to('%PDF-1.4
 % Resume of Felix Ali
-% Placeholder document seeded for the fieldloft demo.
+% Placeholder document seeded for the demo.
 %%EOF
 ', 'UTF8')),
   ('37e035bc-68b0-43ed-a977-9c990a6158eb', 'c53beebd-858b-489a-ae1c-fdd8d7e730ed', '57ee05cd-e009-42c7-bebf-f20686734721', 'elena-tanaka-resume.pdf', 'application/pdf', 94, convert_to('%PDF-1.4
 % Resume of Elena Tanaka
-% Placeholder document seeded for the fieldloft demo.
+% Placeholder document seeded for the demo.
 %%EOF
 ', 'UTF8')),
   ('9bca4f90-e3aa-42d2-9661-392bd4376fb5', 'ab7e892d-9cc8-4e0c-a315-1b8d34be81ec', '57ee05cd-e009-42c7-bebf-f20686734721', 'diego-dubois-resume.pdf', 'application/pdf', 94, convert_to('%PDF-1.4
 % Resume of Diego Dubois
-% Placeholder document seeded for the fieldloft demo.
+% Placeholder document seeded for the demo.
 %%EOF
 ', 'UTF8')),
   ('850203ab-bb93-4a15-b136-d5fb10d16824', 'a3a15d24-d787-4650-8821-46d255d0f051', '57ee05cd-e009-42c7-bebf-f20686734721', 'luca-singh-resume.pdf', 'application/pdf', 92, convert_to('%PDF-1.4
 % Resume of Luca Singh
-% Placeholder document seeded for the fieldloft demo.
+% Placeholder document seeded for the demo.
 %%EOF
 ', 'UTF8')),
   ('442995fa-aa5d-4b4b-9f3c-49ba221ec3e3', '932df074-5f04-40c2-b3c7-21a829da5ad2', '57ee05cd-e009-42c7-bebf-f20686734721', 'iris-garcia-resume.pdf', 'application/pdf', 93, convert_to('%PDF-1.4
 % Resume of Iris Garcia
-% Placeholder document seeded for the fieldloft demo.
+% Placeholder document seeded for the demo.
 %%EOF
 ', 'UTF8')),
   ('3ea65dd8-b6ef-4dfc-9b51-e2c01eeae938', '0fab53e5-e5e6-4cd7-8056-3eed93892b39', '57ee05cd-e009-42c7-bebf-f20686734721', 'ava-novak-resume.pdf', 'application/pdf', 91, convert_to('%PDF-1.4
 % Resume of Ava Novak
-% Placeholder document seeded for the fieldloft demo.
+% Placeholder document seeded for the demo.
 %%EOF
 ', 'UTF8')),
   ('22662de7-898e-4dda-8df3-da5387cf894b', '1a48ef9f-2afa-4645-aeb1-5ca29e7bf788', '57ee05cd-e009-42c7-bebf-f20686734721', 'felix-nguyen-resume.pdf', 'application/pdf', 94, convert_to('%PDF-1.4
 % Resume of Felix Nguyen
-% Placeholder document seeded for the fieldloft demo.
+% Placeholder document seeded for the demo.
 %%EOF
 ', 'UTF8')),
   ('bd1ea0e8-b2ef-44f4-ad22-c33018b2594d', '71b7e67c-b3e0-40aa-bd05-a4cb85dd8358', '57ee05cd-e009-42c7-bebf-f20686734721', 'mei-haddad-resume.pdf', 'application/pdf', 92, convert_to('%PDF-1.4
 % Resume of Mei Haddad
-% Placeholder document seeded for the fieldloft demo.
+% Placeholder document seeded for the demo.
 %%EOF
 ', 'UTF8')),
   ('7e5c0a1d-7700-4ae3-9f80-266645e42f4d', 'e26a86b8-67d8-464c-9f1d-72021f3dd788', '57ee05cd-e009-42c7-bebf-f20686734721', 'sofia-novak-resume.pdf', 'application/pdf', 93, convert_to('%PDF-1.4
 % Resume of Sofia Novak
-% Placeholder document seeded for the fieldloft demo.
+% Placeholder document seeded for the demo.
 %%EOF
 ', 'UTF8')),
   ('764937d8-92a5-4c52-ab34-e0fd25b03ea7', 'b1a16a1b-6384-4698-a28e-cd3ff0054e42', '57ee05cd-e009-42c7-bebf-f20686734721', 'zara-park-resume.pdf', 'application/pdf', 91, convert_to('%PDF-1.4
 % Resume of Zara Park
-% Placeholder document seeded for the fieldloft demo.
+% Placeholder document seeded for the demo.
 %%EOF
 ', 'UTF8'));
 

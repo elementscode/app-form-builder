@@ -9,11 +9,11 @@ interface User {
 export const MIN_PASSWORD = 8;
 
 /** Seeded by the development migration and listed on the sign-in page. */
-export const DEMO_PASSWORD = "fieldloft";
+export const DEMO_PASSWORD = "demo";
 
 export const DEMO_ACCOUNTS = [
-  { name: "Maya Chen", email: "maya@fieldloft.dev", forms: "Event registration, Customer feedback" },
-  { name: "Theo Okafor", email: "theo@fieldloft.dev", forms: "Job application, Team lunch poll" },
+  { name: "Maya Chen", email: "maya@example.com", forms: "Event registration, Customer feedback" },
+  { name: "Theo Okafor", email: "theo@example.com", forms: "Job application, Team lunch poll" },
 ];
 
 function normalizeEmail(email: string): string {

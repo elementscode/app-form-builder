@@ -1,20 +1,51 @@
 {
-  "base": "http://localhost:4119",
-  "out": "/Users/cmather/elements/projects/demos/_shots/form-builder",
-  "debugPort": 9419,
+  "base": "http://localhost:4000",
+  "out": ".github/screens",
   "steps": [
-    { "goto": "/signin" },
-    { "type": "input[name=email]", "text": "maya@fieldloft.dev" },
-    { "type": "input[name=password]", "text": "fieldloft" },
-    { "click": "button[type=submit]" },
-    { "wait": 1500 },
-    { "goto": "/forms", "settle": 2000 },
-    { "shot": "forms" },
-    { "goto": "/forms/9531985d-5d9d-49f8-9818-e811892f902b", "settle": 2500 },
-    { "shot": "builder" },
-    { "goto": "/forms/6b4cb242-4a23-4596-a217-beaddbc496cb/responses", "settle": 3000 },
-    { "shot": "responses" },
-    { "goto": "/f/autumn-meetup", "settle": 2500 },
-    { "shot": "public-form" }
+    {
+      "goto": "/signin"
+    },
+    {
+      "type": "input[name=email]",
+      "text": "maya@example.com"
+    },
+    {
+      "type": "input[name=password]",
+      "text": "demo"
+    },
+    {
+      "click": "button[type=submit]"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "goto": "/forms",
+      "settle": 2000
+    },
+    {
+      "shot": "forms"
+    },
+    {
+      "goto": "/forms/9531985d-5d9d-49f8-9818-e811892f902b",
+      "settle": 2500
+    },
+    {
+      "shot": "builder"
+    },
+    {
+      "goto": "/forms/6b4cb242-4a23-4596-a217-beaddbc496cb/responses",
+      "settle": 3000
+    },
+    {
+      "shot": "responses"
+    },
+    {
+      "goto": "/f/autumn-meetup",
+      "settle": 2500
+    },
+    {
+      "shot": "public-form"
+    }
   ]
 }
