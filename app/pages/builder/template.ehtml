@@ -256,7 +256,7 @@ function onMoveField(e: KanbanMoveEvent, fields: LiveView<Field>) {
                                onchange={() => saveField(fields, field)}>
                         <NativeSelect value={field.kind}
                                       options={FIELD_KINDS.map((k) => ({ value: k.kind, label: k.label }))}
-                                      attrs={{ "aria-label": "Answer type" }}
+                                      aria-label="Answer type"
                                       onchange={() => onChangeKind(fields, field)}/>
                       </div>
 

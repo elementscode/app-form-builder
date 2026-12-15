@@ -17,7 +17,7 @@ function onSignout() {
         <Brand href="/forms"/>
 
         <div class="row is-sm shell-user">
-          <Avatar alt={session.get("userName") ?? ""} size="sm" attrs={{ "aria-hidden": "true" }}/>
+          <Avatar alt={session.get("userName") ?? ""} size="sm" aria-hidden="true"/>
           <span class="shell-name">{session.get("userName")}</span>
           <Button variant="ghost" size="sm" onclick={() => onSignout()}>Sign out</Button>
         </div>
