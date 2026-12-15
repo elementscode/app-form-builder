@@ -244,7 +244,7 @@ function onConfirmDelete(rows: LiveView<Submission>, ui: Ui) {
   private ui: Ui = { view: "summary", loadedAt: Date.now(), deleting: null, confirming: false },
 )>
   <head>
-    <title>Responses · {form.title} · fieldloft</title>
+    <title>Responses · {form.title} · Form Builder</title>
     <meta name="description" content="Responses">
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>

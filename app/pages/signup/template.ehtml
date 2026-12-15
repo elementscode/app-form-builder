@@ -34,8 +34,8 @@ function onSubmit(form: SignupForm) {
   private form: SignupForm = { name: "", email: "", password: "", error: "", busy: false },
 )>
   <head>
-    <title>Create an account · fieldloft</title>
-    <meta name="description" content="Create a fieldloft account">
+    <title>Create an account · Form Builder</title>
+    <meta name="description" content="Create a Form Builder account">
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>

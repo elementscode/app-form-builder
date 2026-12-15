@@ -85,7 +85,7 @@ function ago(date: Date | null): string {
 
 <html lang="en" class="page-forms" (forms: FormSummary[], private busy: { value: boolean } = { value: false })>
   <head>
-    <title>Your forms · fieldloft</title>
+    <title>Your forms · Form Builder</title>
     <meta name="description" content="Your forms">
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>

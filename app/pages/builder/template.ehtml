@@ -203,7 +203,7 @@ function onMoveField(e: KanbanMoveEvent, fields: LiveView<Field>) {
   private state: BuilderState = { focusId: "", copied: false },
 )>
   <head>
-    <title>{forms.at(0)?.title ?? "Form"} · fieldloft</title>
+    <title>{forms.at(0)?.title ?? "Form"} · Form Builder</title>
     <meta name="description" content="Build your form">
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>

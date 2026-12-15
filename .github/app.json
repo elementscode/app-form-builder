@@ -1,0 +1,86 @@
+{
+  "app": "fieldloft",
+  "slug": "form-builder",
+  "name": "Form Builder",
+  "kind": "form builder",
+  "lede": "An open source form builder for small teams that collect registrations, applications and feedback, with a drag-to-reorder editor, public forms with file uploads, a responses page with summary charts and CSV export. You customize the form builder with your AI agent as your team's needs change.",
+  "features": [
+    {
+      "title": "Question editor",
+      "text": "Add short text, long text, email, number, single choice, multiple choice, date, rating and file upload questions. Drag a question to a new position in the form."
+    },
+    {
+      "title": "Public forms",
+      "text": "Each form has a public link that anyone can open and fill in without an account. The owner can stop accepting responses from the builder."
+    },
+    {
+      "title": "File uploads",
+      "text": "A form can ask for a file of up to 5 MB, such as a résumé. The owner opens the uploaded file from the responses page."
+    },
+    {
+      "title": "Summary charts",
+      "text": "The responses page shows a bar chart for each choice and rating question, and the latest answers to each text question."
+    },
+    {
+      "title": "Responses table",
+      "text": "Every response is a row in a table, one column per question. The owner can delete a response and export all of them as CSV."
+    },
+    {
+      "title": "Owner emails",
+      "text": "The form's owner gets an email for each new response. A checkbox in the form's settings turns these emails off."
+    }
+  ],
+  "shots": [
+    {
+      "key": "forms",
+      "label": "Your forms",
+      "text": "The signed-in owner's forms, each with its status, its number of questions, its number of responses and the time of the latest response."
+    },
+    {
+      "key": "builder",
+      "label": "Builder",
+      "text": "A form's questions in order, with the list of question types to add, the public link and the settings for color and follow-up."
+    },
+    {
+      "key": "responses",
+      "label": "Responses",
+      "text": "A form's response count and a bar chart of the answers to each rating and choice question."
+    },
+    {
+      "key": "public-form",
+      "label": "Public form",
+      "text": "The page a visitor fills in, with the form's color, its description and its required questions marked."
+    }
+  ],
+  "requests": [
+    "Add a question type for a signature, and show the signature image on the responses page.",
+    "Let me show a question only when an earlier answer is a certain choice, such as asking for a student ID only when the ticket type is Student.",
+    "Send each person who submits a form a confirmation email with a copy of their answers."
+  ],
+  "parts": [
+    {
+      "title": "Live tables",
+      "text": "Forms, questions and responses update on the builder and the responses page as the owner edits and as visitors submit."
+    },
+    {
+      "title": "Sign-in and sessions",
+      "text": "Owner accounts, so each person sees and edits only their own forms and responses."
+    },
+    {
+      "title": "File uploads",
+      "text": "The public form accepts a file for each file question and stores the file with the response."
+    },
+    {
+      "title": "RPC functions",
+      "text": "The public form calls a server function that checks each answer and saves the response."
+    },
+    {
+      "title": "Jobs",
+      "text": "A background job sends the owner's email for each new response."
+    },
+    {
+      "title": "Email",
+      "text": "The new response email lists the answers and links to the responses page."
+    }
+  ]
+}

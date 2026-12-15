@@ -1,89 +1,33 @@
-![A form builder with live responses, built by Claude Code on Elements: the responses summary for a customer survey, with live counts, star ratings and bar charts for each rating question.](https://elements.dev/demos/01a0f435-685a-7329-902c-9c4ba3cc9e14/poster?v=ff8dd25d5659)
+![Form Builder: The signed-in owner's forms, each with its status, its number of questions, its number of responses and the time of the latest response.](.github/form-builder.png)
 
-# Build your own form builder
+# Form Builder
 
-This repo is a finished form builder, built by Claude Code on Elements. One command runs your own copy. Use the app as it is, or ask Claude Code for the changes you want.
+An open source form builder for small teams that collect registrations, applications and feedback, with a drag-to-reorder editor, public forms with file uploads, a responses page with summary charts and CSV export. Use the form builder as it is, or ask an AI agent such as Claude Code for each change your team needs.
 
-Build forms with nine field types, publish them at a themed public link, and watch responses fill a live table and charts, with CSV export and an email per response. The [demo page](https://elements.dev/demos/01a0f435-685a-7329-902c-9c4ba3cc9e14) has the prompt that built this app. The source is MIT licensed.
+**[Run the form builder on your machine](https://elements.dev/apps/form-builder)**
 
-## Run it on your machine
+The app's code is open source and MIT licensed. You pay for the Elements tooling, and a free trial gets you started. Need help? Write to hello@elements.dev.
 
-Use a terminal or VS Code. Both end with your own copy of this app running.
+## Features
 
-### Terminal
+- **Question editor.** Add short text, long text, email, number, single choice, multiple choice, date, rating and file upload questions. Drag a question to a new position in the form.
+- **Public forms.** Each form has a public link that anyone can open and fill in without an account. The owner can stop accepting responses from the builder.
+- **File uploads.** A form can ask for a file of up to 5 MB, such as a résumé. The owner opens the uploaded file from the responses page.
+- **Summary charts.** The responses page shows a bar chart for each choice and rating question, and the latest answers to each text question.
+- **Responses table.** Every response is a row in a table, one column per question. The owner can delete a response and export all of them as CSV.
+- **Owner emails.** The form's owner gets an email for each new response. A checkbox in the form's settings turns these emails off.
 
-Paste this into a terminal. It installs Elements, creates your copy of this app and starts it.
+## Elements
 
-macOS and Linux:
+You continue building the form builder with your own AI agent and the Elements tooling.
 
-```bash
-curl -fsSL "https://elements.dev/install?create=fieldloft&scaffold=demo-fieldloft" | sh
-```
+Elements is a build server, full stack framework, Postgres database and deployment, engineered as one system. This form builder is built with these parts of Elements:
 
-Windows, in PowerShell:
+- **Live tables.** Forms, questions and responses update on the builder and the responses page as the owner edits and as visitors submit.
+- **Sign-in and sessions.** Owner accounts, so each person sees and edits only their own forms and responses.
+- **File uploads.** The public form accepts a file for each file question and stores the file with the response.
+- **RPC functions.** The public form calls a server function that checks each answer and saves the response.
+- **Jobs.** A background job sends the owner's email for each new response.
+- **Email.** The new response email lists the answers and links to the responses page.
 
-```powershell
-irm "https://elements.dev/install.ps1?create=fieldloft&scaffold=demo-fieldloft" | iex
-```
-
-If Elements is already installed:
-
-```bash
-elements create fieldloft -scaffold=elementscode/demo-fieldloft
-cd fieldloft
-elements start
-```
-
-### VS Code
-
-**1. Install Elements.** In VS Code, choose Terminal › New Terminal from the menu, paste the command for your system and press Enter.
-
-macOS and Linux:
-
-```bash
-curl -fsSL https://elements.dev/install | sh
-```
-
-Windows:
-
-```powershell
-irm https://elements.dev/install.ps1 | iex
-```
-
-**2. Create your copy of this app.** Still in VS Code, open the command palette (Shift+Command+P on a Mac, Ctrl+Shift+P on Windows and Linux), type `new app`, select **Elements: New App** and press Enter. Paste this into the name box and press Enter:
-
-```text
-fieldloft -scaffold=elementscode/demo-fieldloft
-```
-
-Your copy of this app opens in VS Code with a terminal and Claude Code on the left.
-
-**3. Start your app.** Paste this into that VS Code terminal and press Enter:
-
-```bash
-elements start
-```
-
-Your app opens in VS Code's browser.
-
-The [getting started guide](https://elements.dev/start) shows each step with screenshots. Need help? Write to hello@elements.dev.
-
-## How it's built
-
-Fieldloft needed a drag-to-reorder form builder, public forms with file uploads, a responses table and summary charts that fill in as people answer, CSV export, and owner emails. Each of those is a part of Elements, so the agent spent its 21 minutes on the forms themselves.
-
-- **Live responses and charts.** Forms, fields and responses are LiveTables. Each submission is inserted through the responses table, and the owner's responses page draws its table and its choice and rating charts from it, so both update as answers arrive.
-
-- **A drag-to-reorder builder.** Dragging a field places it between its new neighbors and saves it through the fields LiveTable. Publishing, the theme color, the thank-you message and the email setting save the same way, checked against the form's owner.
-
-- **File uploads.** A public form sends file answers to an `@rpc` function, which checks every answer again on the server and stores the files with the response in one transaction.
-
-- **Owner emails from a job.** When the form's email setting is on, each response schedules a job that emails the owner from a template.
-
-- **CSV export.** One route serves every form's responses as CSV with a column per field.
-
-- **Data from SQL files.** Migrations define the schema and seed two accounts, four published forms and 153 responses over the past month, including résumé files on the job application. The project server applied each one as soon as it was saved.
-
-## Why Elements
-
-Elements is an integrated full-stack app framework and a project server. The project server checks the agent's work as it builds: it type-checks the server and browser code, analyzes the program, applies migrations and runs the tests, then reports the results to the agent. A security mistake, such as calling a server-only function from the browser, is a compile error. The agent reads the report and fixes its own mistakes before it tells you a feature is done. The same checks run on every feature you ask for next.
+The build server checks the agent's work as the agent builds: it type checks the server and browser code, applies migrations and reports each error to the agent. A security mistake, such as calling a server-only function from the browser, is a compile error. The agent reads the report and fixes its own mistakes before it tells you a feature is done. The same checks run on every feature you ask for next.

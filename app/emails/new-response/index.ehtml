@@ -34,7 +34,7 @@ export interface EmailAnswer {
       <p><a class="cta" href={`/forms/${formId}/responses`}>See all {total} responses</a></p>
 
       <div class="email-footer">
-        <p>Sent by fieldloft. Turn these off in the form's settings.</p>
+        <p>Sent by Form Builder. Turn these off in the form's settings.</p>
       </div>
     </div>
   </body>

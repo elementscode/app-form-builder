@@ -39,8 +39,8 @@ function onPickDemo(form: SigninForm, email: string) {
   private form: SigninForm = { email: "", password: "", error: "", busy: false },
 )>
   <head>
-    <title>Sign in · fieldloft</title>
-    <meta name="description" content="Sign in to fieldloft">
+    <title>Sign in · Form Builder</title>
+    <meta name="description" content="Sign in to Form Builder">
     <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>
