@@ -11,7 +11,7 @@ import {
 } from "#app/shared/services/forms";
 import { AlertDialog, AlertDialogFooter, AlertDialogCancel, AlertDialogAction } from "@elements/ui/alert-dialog";
 import { Badge } from "@elements/ui/badge";
-import { Button } from "@elements/ui/button";
+import { Button, ButtonLink } from "@elements/ui/button";
 import { Card, CardContent } from "@elements/ui/card";
 import type { ChartConfig } from "@elements/ui/chart";
 import { BarChart } from "@elements/ui/chart-bar";
@@ -196,7 +196,7 @@ function onConfirmDelete(rows: LiveView<Submission>, ui: Ui) {
             categoryAxis={{ tickLine: false, axisLine: false }}
             labels={{ position: "right", formatter: (value, row) => `${value} · ${pct(row.share as number)}` }}
             tooltip={{ hideIndicator: true, formatter: (value, key, row) => `${value} ${value === 1 ? unit : `${unit}s`} (${pct(row.share as number)})` }}
-            attrs={{ style: `height: ${bars.length * 2.5 + 0.5}rem` }}
+            style={`height: ${bars.length * 2.5 + 0.5}rem`}
             />
 </BarList>
 
@@ -261,8 +261,8 @@ function onConfirmDelete(rows: LiveView<Submission>, ui: Ui) {
             </TabsList>
 
             <div class="cluster is-sm">
-              <Badge variant="success" dot class="live-pill" attrs={{ title: "New responses appear here as they arrive" }}>Updating live</Badge>
-              <Button size="sm" href={`/forms/${form.id}/responses.csv`} attrs={{ download: true }}>Export CSV</Button>
+              <Badge variant="success" dot class="live-pill" title="New responses appear here as they arrive">Updating live</Badge>
+              <ButtonLink size="sm" href={`/forms/${form.id}/responses.csv`} download="">Export CSV</ButtonLink>
             </div>
           </div>
 

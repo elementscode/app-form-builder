@@ -1,7 +1,7 @@
 import "./style.css";
 import { Badge } from "@elements/ui/badge";
-import { Button } from "@elements/ui/button";
-import { Tabs, TabsList, TabsTrigger } from "@elements/ui/tabs";
+import { ButtonLink } from "@elements/ui/button";
+import { Tabs, TabsList, TabsTriggerLink } from "@elements/ui/tabs";
 
 export type FormTab = "build" | "preview" | "responses";
 
@@ -26,16 +26,16 @@ export interface FormNavInfo {
         </div>
       </div>
 
-      <Button e:if={form.published} size="sm" href={`/f/${form.slug}`} attrs={{ target: "_blank", rel: "noopener" }}>Open public form ↗</Button>
+      <ButtonLink e:if={form.published} size="sm" href={`/f/${form.slug}`} target="_blank" rel="noopener">Open public form ↗</ButtonLink>
     </div>
 
     <Tabs value={active}>
       <TabsList label="Form sections">
-        <TabsTrigger value="build" href={`/forms/${form.id}`}>Build</TabsTrigger>
-        <TabsTrigger value="preview" href={`/forms/${form.id}/preview`}>Preview</TabsTrigger>
-        <TabsTrigger value="responses" href={`/forms/${form.id}/responses`}>
+        <TabsTriggerLink value="build" href={`/forms/${form.id}`}>Build</TabsTriggerLink>
+        <TabsTriggerLink value="preview" href={`/forms/${form.id}/preview`}>Preview</TabsTriggerLink>
+        <TabsTriggerLink value="responses" href={`/forms/${form.id}/responses`}>
           Responses<Badge e:if={responseCount >= 0} variant="secondary" class="form-nav-count">{responseCount}</Badge>
-        </TabsTrigger>
+        </TabsTriggerLink>
       </TabsList>
     </Tabs>
   </nav>

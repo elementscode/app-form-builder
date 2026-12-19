@@ -1,7 +1,7 @@
 import "./style.css";
 import { redirect, session, db } from "@elements/app";
 import { Badge } from "@elements/ui/badge";
-import { Button } from "@elements/ui/button";
+import { Button, ButtonLink } from "@elements/ui/button";
 import { Empty, EmptyContent } from "@elements/ui/empty";
 import { AppShell } from "#app/shared/templates/app-shell";
 import { newSlug, THEME_COLORS } from "#app/shared/services/forms";
@@ -119,7 +119,7 @@ function ago(date: Date | null): string {
                   <span>{ago(form.lastResponseAt)}</span>
                 </div>
 
-                <Button size="sm" class="form-tile-actions" href={`/forms/${form.id}/responses`}>View responses</Button>
+                <ButtonLink size="sm" class="form-tile-actions" href={`/forms/${form.id}/responses`}>View responses</ButtonLink>
               </div>
             </article>
           </li>

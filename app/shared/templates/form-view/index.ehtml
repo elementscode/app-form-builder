@@ -220,7 +220,7 @@ const MAX_FILE_BYTES = 5 * 1024 * 1024;
                      value={entry.value}
                      invalid={!!entry.error}
                      placeholder={entry.field.kind === "email" ? "name@example.com" : ""}
-                     attrs={{ inputmode: entry.field.kind === "number" ? "decimal" : undefined, autocomplete: entry.field.kind === "email" ? "email" : undefined }}
+                     inputmode={entry.field.kind === "number" ? "decimal" : undefined} autocomplete={entry.field.kind === "email" ? "email" : undefined}
                      oninput={() => onAnswer(entry)}/>
             </FormField>
           </div>
